@@ -12,7 +12,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  // Tanıtım ekranı verileri
+  
   final List<Map<String, dynamic>> onboardingData = [
     {
       "title": "Discover Devices",
@@ -45,7 +45,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: () {
-                  // Skip butonuna basılırsa direkt ana sayfaya geç
+              
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -106,7 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
               ),
             ),
-            // Nokta Göstergeleri (Dot Indicators) ve Buton
+         
             Padding(
               padding: const EdgeInsets.all(40.0),
               child: Column(
@@ -121,7 +121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: 8,
                         width: _currentPage == index
                             ? 24
-                            : 8, // Aktif olan uzar
+                            : 8, 
                         decoration: BoxDecoration(
                           color: _currentPage == index
                               ? theme.colorScheme.primary
@@ -145,7 +145,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       onPressed: () {
                         if (_currentPage == onboardingData.length - 1) {
-                          // Son sayfadaysa Ana Sayfaya geç (Push Replacement kullanıyoruz ki geri dönemesin)
+                          
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
@@ -153,7 +153,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           );
                         } else {
-                          // Değilse bir sonraki sayfaya kaydır
+
                           _pageController.nextPage(
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.easeIn,

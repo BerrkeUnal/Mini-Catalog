@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/onboarding_screen.dart'; // Ana sayfa yerine artık bunu çağırıyoruz
+import 'screens/onboarding_screen.dart';
 
 void main() {
   runApp(const MiniKatalogApp());
@@ -42,7 +42,7 @@ class MiniKatalogApp extends StatelessWidget {
         ),
       ),
       themeMode: ThemeMode.system,
-      home: const OnboardingScreen(), // UYGULAMA ARTIK BURADAN BAŞLAR
+      home: const OnboardingScreen(),
     );
   }
 }

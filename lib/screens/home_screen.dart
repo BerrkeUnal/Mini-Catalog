@@ -29,7 +29,6 @@ class _HomeScreenState extends State<HomeScreen> {
   String selectedCategory = 'All';
   String searchQuery = '';
 
-  // YENİ: Sıralama durumunu tutan değişken
   String _currentSort = 'Default';
 
   @override
@@ -40,17 +39,16 @@ class _HomeScreenState extends State<HomeScreen> {
     displayedProducts = List.from(allProducts);
   }
 
-  // GÜNCELLENDİ: Filtreleme ve Sıralama (Sorting) Algoritması
   void _applyFilters() {
-    // Önce orijinal listenin bir kopyasını alıyoruz ki asıl veri bozulmasın
+
     List<Product> results = List.from(allProducts);
 
-    // Kategori Filtresi
+
     if (selectedCategory != 'All') {
       results = results.where((p) => p.category == selectedCategory).toList();
     }
 
-    // Arama Filtresi
+  
     if (searchQuery.isNotEmpty) {
       results = results
           .where(
@@ -59,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
           .toList();
     }
 
-    // YENİ: Sıralama Algoritması
+
     if (_currentSort == 'Lowest Price') {
       results.sort((a, b) => a.price.compareTo(b.price)); // Ucuzdan pahalıya
     } else if (_currentSort == 'Highest Price') {
@@ -71,13 +69,13 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => displayedProducts = results);
   }
 
-  // YENİ: Ekranın altından açılan sıralama menüsü (Bottom Sheet)
+
   void _showSortBottomSheet() {
     final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
       backgroundColor:
-          Colors.transparent, // Köşeleri yuvarlatmak için transparan yapıyoruz
+          Colors.transparent, 
       builder: (context) {
         return Container(
           decoration: BoxDecoration(
@@ -121,7 +119,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Bottom Sheet içindeki tıklanabilir seçenekleri üreten yardımcı widget
   Widget _buildSortOption(String title, IconData icon, ThemeData theme) {
     final isSelected = _currentSort == title;
     return ListTile(
@@ -158,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _currentSort = title;
         });
         _applyFilters();
-        Navigator.pop(context); // Seçim yapılınca menüyü kapat
+        Navigator.pop(context);
       },
     );
   }
@@ -303,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
                     children: [
-                      // GÜNCELLENDİ: Arama Çubuğu ve Sıralama (Sort) Butonu yan yana
+                     
                       Row(
                         children: [
                           Expanded(
@@ -330,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(width: 12),
                           GestureDetector(
                             onTap:
-                                _showSortBottomSheet, // Tıklayınca Bottom Sheet açılır
+                                _showSortBottomSheet,
                             child: Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(

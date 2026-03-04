@@ -20,7 +20,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Sadece favori olanları filtrele
     final favoriteProducts = widget.allProducts
         .where((p) => p.isFavorite)
         .toList();
@@ -64,7 +63,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 final product = favoriteProducts[index];
                 return GestureDetector(
                   onTap: () {
-                    // Detay sayfasına gitme
+                
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -123,7 +122,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             ],
                           ),
                         ),
-                        // Favoriden Çıkarma Butonu
+                      
                         IconButton(
                           icon: const Icon(
                             Icons.favorite,
@@ -134,7 +133,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               product.isFavorite = false;
                             });
                             widget
-                                .onUpdate(); // Ana sayfadaki kalpleri de günceller
+                                .onUpdate(); 
                           },
                         ),
                       ],

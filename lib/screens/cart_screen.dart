@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
-import 'checkout_screen.dart'; // Form ekranımızı buraya dahil ettik
+import 'checkout_screen.dart'; 
 
 class CartScreen extends StatefulWidget {
   final List<CartItem> cartItems;
@@ -17,7 +17,6 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
-  // _showCheckoutSuccess fonksiyonunu sildik çünkü artık formu çağıracağız.
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +128,7 @@ class _CartScreenState extends State<CartScreen> {
                                   ],
                                 ),
                               ),
-                              // + / - MİKTAR KONTROLÜ
+                             
                               Container(
                                 decoration: BoxDecoration(
                                   color: theme.scaffoldBackgroundColor,
@@ -230,7 +229,6 @@ class _CartScreenState extends State<CartScreen> {
                               ),
                             ),
                             onPressed: () {
-                              // YENİ: Butona basılınca artık CheckoutScreen'e yönlendiriyoruz
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -239,9 +237,9 @@ class _CartScreenState extends State<CartScreen> {
                                     onOrderComplete: () {
                                       setState(() {
                                         widget.cartItems
-                                            .clear(); // Sepeti temizle
+                                            .clear();
                                         widget
-                                            .onUpdate(); // Ana sayfayı güncelle
+                                            .onUpdate();
                                       });
                                     },
                                   ),

@@ -30,7 +30,6 @@ class Product {
   }
 }
 
-// YENİ: Sepetteki ürünlerin miktarını (quantity) tutacak sınıf
 class CartItem {
   final Product product;
   int quantity;

@@ -16,11 +16,10 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
-  // Formun durumunu (hatalı mı, geçerli mi) kontrol etmek için GlobalKey kullanıyoruz
+
   final _formKey = GlobalKey<FormState>();
 
   void _processPayment() {
-    // Eğer formdaki kurallar (validator) sağlanıyorsa işlem yap
     if (_formKey.currentState!.validate()) {
       _showCheckoutSuccess();
     }
@@ -29,7 +28,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   void _showCheckoutSuccess() {
     showDialog(
       context: context,
-      barrierDismissible: false, // Dışarı tıklayarak kapanmasını engeller
+      barrierDismissible: false,
       builder: (context) {
         return TweenAnimationBuilder(
           duration: const Duration(milliseconds: 500),
@@ -74,8 +73,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                       ),
                       onPressed: () {
-                        widget.onOrderComplete(); // Sepeti boşalt
-                        // Ana ekrana kadar tüm sayfaları (Dialog, Checkout, Cart) kapatır
+                        widget.onOrderComplete();
+                        
                         Navigator.popUntil(context, (route) => route.isFirst);
                       },
                       child: const Text('Return Home'),
@@ -109,7 +108,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.all(24.0),
         child: Form(
-          key: _formKey, // Formumuzu key'e bağladık
+          key: _formKey, 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -119,7 +118,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               const SizedBox(height: 20),
 
-              // AD SOYAD INPUT
+              
               TextFormField(
                 decoration: _buildInputDecoration(
                   theme,
@@ -134,7 +133,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               const SizedBox(height: 16),
 
-              // ADRES INPUT
+              
               TextFormField(
                 maxLines: 3,
                 decoration: _buildInputDecoration(
@@ -156,7 +155,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               const SizedBox(height: 20),
 
-              // KART NUMARASI INPUT
+             
               TextFormField(
                 keyboardType: TextInputType.number,
                 decoration: _buildInputDecoration(
@@ -172,7 +171,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
               const SizedBox(height: 40),
 
-              // TOPLAM VE ÖDEME BUTONU
+             
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -216,7 +215,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                   ),
                   onPressed:
-                      _processPayment, // Butona basınca doğrulama çalışır
+                      _processPayment,
                   child: const Text(
                     'Confirm Payment',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -230,7 +229,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  // Tasarımı temiz tutmak için input dekorasyonunu ayıran yardımcı metod
+
   InputDecoration _buildInputDecoration(
     ThemeData theme,
     String hint,
