@@ -8,20 +8,20 @@ Discover is a high-end, mobile catalog application built with **Flutter**. It de
 
 ### 🌟 Experience & Discovery
 
-|              Onboarding Flow              |       Discover (Light)        |          Discover (Dark)          | Smart Search & Sort |
-| :---------------------------------------: | :---------------------------: | :-------------------------------: | :-----------------: |
+|              Onboarding Flow              |       Discover (Light)        |        Smart Search & Sort        |
+| :---------------------------------------: | :---------------------------: | :-------------------------------: |
 | ![Onboarding](screenshots/onboarding.png) | ![Home](screenshots/home.png) | ![Filter](screenshots/filter.png) |
 
 ### 💎 Product Details & Favorites
 
-|          Product Detail           |            Favorite System            | Hero Transition | Smooth Scrolling |
-| :-------------------------------: | :-----------------------------------: | :-------------: | :--------------: |
+|          Product Detail           |            Favorite System            |
+| :-------------------------------: | :-----------------------------------: |
 | ![Detail](screenshots/detail.png) | ![Wishlist](screenshots/wishlist.png) |
 
 ### 🛒 Cart & Checkout (End-to-End)
 
-|         Glassmorphism Cart         |            Cart Management             | Form Validation | Order Success |
-| :--------------------------------: | :------------------------------------: | :-------------: | :-----------: |
+|          Cart Management           |             Checkout Form              |
+| :--------------------------------: | :------------------------------------: |
 | ![Cart List](screenshots/cart.png) | ![Checkout Form](screenshots/form.png) |
 
 ---
